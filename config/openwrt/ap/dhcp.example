@@ -1,0 +1,15 @@
+# AP DHCP template.
+# The gateway should be the only box handing out addresses.
+
+config dhcp 'lan'
+    option interface 'lan'
+    option ignore '1'
+
+config dhcp 'guest'
+    option interface 'guest'
+    option ignore '1'
+
+config dhcp 'iot'
+    option interface 'iot'
+    option ignore '1'
+

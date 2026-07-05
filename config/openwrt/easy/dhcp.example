@@ -1,0 +1,8 @@
+# Easy DHCP template.
+
+config dhcp 'lan'
+    option interface 'lan'
+    option start '100'
+    option limit '100'
+    option leasetime '12h'
+

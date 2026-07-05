@@ -1,0 +1,31 @@
+# Easy router network template.
+# This keeps the setup small and reboot-persistent.
+
+config interface 'loopback'
+    option device 'lo'
+    option proto 'static'
+    option ipaddr '127.0.0.1'
+    option netmask '255.0.0.0'
+
+config globals 'globals'
+    option ula_prefix 'fd42:7a8b:9c00::/48'
+
+config device
+    option name 'br-lan'
+    option type 'bridge'
+    list ports 'lan1'
+    list ports 'lan2'
+
+config interface 'lan'
+    option device 'br-lan'
+    option proto 'static'
+    option ipaddr '192.168.10.1'
+    option netmask '255.255.255.0'
+
+config interface 'wan'
+    option device 'wan'
+    option proto 'pppoe'
+    option username 'REPLACE_ME_PPPOE_USER'
+    option password 'REPLACE_ME_PPPOE_PASS'
+    option ipv6 'auto'
+

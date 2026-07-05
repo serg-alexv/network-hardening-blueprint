@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileconfig.local
+secrets/
+generated/
+dist/
+

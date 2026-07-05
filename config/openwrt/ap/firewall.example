@@ -1,0 +1,16 @@
+# AP firewall template.
+# This device bridges traffic and keeps management access limited to the LAN.
+
+config defaults
+    option input 'DROP'
+    option output 'ACCEPT'
+    option forward 'DROP'
+    option synflood_protect '1'
+
+config zone
+    option name 'lan'
+    list network 'lan'
+    option input 'ACCEPT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+

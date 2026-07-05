@@ -1,0 +1,20 @@
+# Primary gateway DHCP template.
+
+config dhcp 'lan'
+    option interface 'lan'
+    option start '100'
+    option limit '100'
+    option leasetime '12h'
+
+config dhcp 'guest'
+    option interface 'guest'
+    option start '100'
+    option limit '50'
+    option leasetime '4h'
+
+config dhcp 'iot'
+    option interface 'iot'
+    option start '100'
+    option limit '50'
+    option leasetime '24h'
+

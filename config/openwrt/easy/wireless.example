@@ -1,0 +1,31 @@
+# Easy Wi-Fi template.
+# Use the same SSID on both radios if your router has two.
+
+config wifi-device 'radio0'
+    option type 'mac80211'
+    option country 'US'
+    option channel 'auto'
+    option disabled '0'
+
+config wifi-iface 'trusted_24'
+    option device 'radio0'
+    option mode 'ap'
+    option network 'lan'
+    option ssid 'REPLACE_ME-CORP'
+    option encryption 'sae-mixed'
+    option key 'REPLACE_ME_STRONG_PASSPHRASE'
+
+config wifi-device 'radio1'
+    option type 'mac80211'
+    option country 'US'
+    option channel 'auto'
+    option disabled '0'
+
+config wifi-iface 'trusted_5'
+    option device 'radio1'
+    option mode 'ap'
+    option network 'lan'
+    option ssid 'REPLACE_ME-CORP'
+    option encryption 'sae-mixed'
+    option key 'REPLACE_ME_STRONG_PASSPHRASE'
+
