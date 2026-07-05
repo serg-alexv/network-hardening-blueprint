@@ -16,9 +16,9 @@ This note keeps the local deployment blueprint aligned with the public `Blueshoe
 - `config/openwrt/easy/` is the reboot-persistent starter profile.
 - `config/openwrt/gateway/` is the multi-zone gateway template.
 - `config/openwrt/ap/` is the bridge/AP template.
+- `config/openwrt/enterprise/` is the segmented office or nonprofit template.
 - `config/macos/` covers the Apple-side workstation hardening.
 
 ## Operating rule
 
 Use the easy profile first. Keep changes small, validate connectivity, and only then expand into more complex profiles.
-

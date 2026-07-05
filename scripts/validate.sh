@@ -26,6 +26,11 @@ required_files=(
   "config/openwrt/ap/wireless.example"
   "config/openwrt/ap/firewall.example"
   "config/openwrt/ap/dhcp.example"
+  "config/openwrt/enterprise/README.md"
+  "config/openwrt/enterprise/network.example"
+  "config/openwrt/enterprise/wireless.example"
+  "config/openwrt/enterprise/firewall.example"
+  "config/openwrt/enterprise/dhcp.example"
   "config/macos/README.md"
   "config/macos/profile.example.md"
 )

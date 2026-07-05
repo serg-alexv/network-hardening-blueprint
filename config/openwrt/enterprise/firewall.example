@@ -1,0 +1,136 @@
+# Enterprise gateway firewall template.
+
+config defaults
+    option input 'DROP'
+    option output 'ACCEPT'
+    option forward 'DROP'
+    option synflood_protect '1'
+
+config zone
+    option name 'mgmt'
+    list network 'mgmt'
+    option input 'ACCEPT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+
+config zone
+    option name 'work'
+    list network 'work'
+    option input 'REJECT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+
+config zone
+    option name 'guest'
+    list network 'guest'
+    option input 'REJECT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+
+config zone
+    option name 'iot'
+    list network 'iot'
+    option input 'REJECT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+
+config zone
+    option name 'lab'
+    list network 'lab'
+    option input 'REJECT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+
+config zone
+    option name 'wan'
+    list network 'wan'
+    list network 'wan_backup'
+    option input 'REJECT'
+    option output 'ACCEPT'
+    option forward 'REJECT'
+    option masq '1'
+    option mtu_fix '1'
+
+config forwarding
+    option src 'mgmt'
+    option dest 'work'
+
+config forwarding
+    option src 'mgmt'
+    option dest 'iot'
+
+config forwarding
+    option src 'mgmt'
+    option dest 'lab'
+
+config forwarding
+    option src 'work'
+    option dest 'wan'
+
+config forwarding
+    option src 'guest'
+    option dest 'wan'
+
+config forwarding
+    option src 'iot'
+    option dest 'wan'
+
+config forwarding
+    option src 'lab'
+    option dest 'wan'
+
+config rule
+    option name 'Allow-WORK-DHCP'
+    option src 'work'
+    option proto 'udp'
+    option dest_port '67-68'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-WORK-DNS'
+    option src 'work'
+    option proto 'tcp udp'
+    option dest_port '53'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-GUEST-DHCP'
+    option src 'guest'
+    option proto 'udp'
+    option dest_port '67-68'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-GUEST-DNS'
+    option src 'guest'
+    option proto 'tcp udp'
+    option dest_port '53'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-IOT-DHCP'
+    option src 'iot'
+    option proto 'udp'
+    option dest_port '67-68'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-IOT-DNS'
+    option src 'iot'
+    option proto 'tcp udp'
+    option dest_port '53'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-LAB-DHCP'
+    option src 'lab'
+    option proto 'udp'
+    option dest_port '67-68'
+    option target 'ACCEPT'
+
+config rule
+    option name 'Allow-LAB-DNS'
+    option src 'lab'
+    option proto 'tcp udp'
+    option dest_port '53'
+    option target 'ACCEPT'

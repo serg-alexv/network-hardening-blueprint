@@ -16,6 +16,7 @@ Initial scaffold: `Codex <codex@openai.com>`.
 
 - One primary router as the gateway
 - One secondary router as a bridge or access point
+- An enterprise-style segmented OpenWrt profile for offices and nonprofits
 - A macOS enterprise-hardening checklist
 - Reproducible example configs with placeholders
 - Validation helpers for sharing safely
@@ -36,6 +37,7 @@ Initial scaffold: `Codex <codex@openai.com>`.
 | --- | --- | --- |
 | Home or family network | [`config/openwrt/easy/`](config/openwrt/easy/) | Small, reboot-persistent PPPoE + Wi-Fi setup |
 | Two-router setup | [`config/openwrt/gateway/`](config/openwrt/gateway/) and [`config/openwrt/ap/`](config/openwrt/ap/) | Clean split between routing and access point duties |
+| Enterprise office or nonprofit | [`config/openwrt/enterprise/`](config/openwrt/enterprise/) | Segmented WAN, management, work, guest, IoT, and lab zones |
 | Managed Mac workstation | [`config/macos/`](config/macos/) | Apple-side hardening with simple manual steps |
 | Open source contributor | [`docs/blueshoes-alignment.md`](docs/blueshoes-alignment.md) | Keeps changes aligned with the upstream safety model |
 | General reader | [`docs/public-guide.md`](docs/public-guide.md) | Fast overview of the public-facing use cases |
@@ -46,11 +48,17 @@ Initial scaffold: `Codex <codex@openai.com>`.
 graph LR
     ISP[Internet / ISP] --> GW[Primary gateway router]
     GW --> AP[Secondary router in AP or bridge mode]
+    GW --> Enterprise[Enterprise segmented zones]
     AP --> Mac[macOS workstation]
     AP --> Trusted[Trusted devices]
     AP --> Guest[Guest devices]
     AP --> IoT[IoT devices]
     GW --> VPN[Work VPN or remote access]
+    Enterprise --> Mgmt[Management network]
+    Enterprise --> Work[Work network]
+    Enterprise --> Guest2[Guest network]
+    Enterprise --> IoT2[IoT network]
+    Enterprise --> Lab[Lab network]
 ```
 
 ## Repo layout
@@ -61,6 +69,7 @@ config/
     easy/
     gateway/
     ap/
+    enterprise/
   macos/
 scripts/
 ```
@@ -69,9 +78,10 @@ scripts/
 
 1. Start with `config/openwrt/easy/` for a single-router PPPoE + Wi-Fi setup.
 2. Put the second router into AP or bridge mode after the baseline is stable.
-3. Apply the OpenWrt example templates and replace placeholders.
-4. Apply the macOS enterprise settings through MDM or a manual profile.
-5. Run the validation script before sharing.
+3. Move to `config/openwrt/enterprise/` when you need segmented office or nonprofit routing.
+4. Apply the OpenWrt example templates and replace placeholders.
+5. Apply the macOS enterprise settings through MDM or a manual profile.
+6. Run the validation script before sharing.
 
 ## Reproducibility notes
 

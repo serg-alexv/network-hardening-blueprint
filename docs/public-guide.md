@@ -24,7 +24,14 @@ Blueshoes is a public, safety-first networking blueprint. It is useful when you 
 - Turn on disk encryption, firewall, 802.1X, and strong account sign-in.
 - Use this when the Mac is your main work device.
 
-### 4. Public project alignment
+### 4. Enterprise office or nonprofit
+
+- Use [`config/openwrt/enterprise/`](../config/openwrt/enterprise/).
+- Keep management, work, guest, IoT, and lab traffic on separate zones.
+- Use PPPoE as the primary WAN and a DHCP backup uplink if you have one.
+- Use this when you need a network that can support staff, visitors, and lab work without mixing them together.
+
+### 5. Public project alignment
 
 - Read [`docs/blueshoes-alignment.md`](./blueshoes-alignment.md).
 - Keep changes inside the snapshot, apply, validate, rollback model.
@@ -50,4 +57,3 @@ Blueshoes is a public, safety-first networking blueprint. It is useful when you 
 - No stealth or evasion.
 - No secrets in git.
 - No instructions that depend on hidden state.
-

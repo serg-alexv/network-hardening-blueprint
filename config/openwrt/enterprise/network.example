@@ -1,0 +1,85 @@
+# Enterprise OpenWrt network template.
+# Management stays separate from work, guest, IoT, and lab traffic.
+# Primary WAN is PPPoE. A second uplink can be enabled later as DHCP backup.
+
+config interface 'loopback'
+    option device 'lo'
+    option proto 'static'
+    option ipaddr '127.0.0.1'
+    option netmask '255.0.0.0'
+
+config globals 'globals'
+    option ula_prefix 'fd42:7a8b:9c00::/48'
+
+config device
+    option name 'br-mgmt'
+    option type 'bridge'
+    list ports 'lan1'
+
+config device
+    option name 'br-work'
+    option type 'bridge'
+    list ports 'lan2'
+
+config device
+    option name 'br-guest'
+    option type 'bridge'
+    list ports 'lan3'
+
+config device
+    option name 'br-iot'
+    option type 'bridge'
+    list ports 'lan4'
+
+config device
+    option name 'br-lab'
+    option type 'bridge'
+
+config interface 'mgmt'
+    option device 'br-mgmt'
+    option proto 'static'
+    option ipaddr '192.168.10.1'
+    option netmask '255.255.255.0'
+    option ip6assign '64'
+
+config interface 'work'
+    option device 'br-work'
+    option proto 'static'
+    option ipaddr '192.168.20.1'
+    option netmask '255.255.255.0'
+    option ip6assign '64'
+
+config interface 'guest'
+    option device 'br-guest'
+    option proto 'static'
+    option ipaddr '192.168.30.1'
+    option netmask '255.255.255.0'
+    option ip6assign '64'
+
+config interface 'iot'
+    option device 'br-iot'
+    option proto 'static'
+    option ipaddr '192.168.40.1'
+    option netmask '255.255.255.0'
+    option ip6assign '64'
+
+config interface 'lab'
+    option device 'br-lab'
+    option proto 'static'
+    option ipaddr '192.168.50.1'
+    option netmask '255.255.255.0'
+    option ip6assign '64'
+
+config interface 'wan'
+    option device 'wan'
+    option proto 'pppoe'
+    option username 'REPLACE_ME_PPPOE_USER'
+    option password 'REPLACE_ME_PPPOE_PASS'
+    option ipv6 'auto'
+    option metric '10'
+
+config interface 'wan_backup'
+    option device 'wan2'
+    option proto 'dhcp'
+    option disabled '1'
+    option metric '20'
