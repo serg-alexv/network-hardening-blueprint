@@ -10,6 +10,7 @@ Initial scaffold: `Codex <codex@openai.com>`.
 
 - Public repo: [`serg-alexv/Blueshoes`](https://github.com/serg-alexv/Blueshoes)
 - Public domain target: [`blueshoes.space`](https://blueshoes.space)
+- Alignment note: [`docs/blueshoes-alignment.md`](docs/blueshoes-alignment.md)
 
 ## What this repo is for
 
