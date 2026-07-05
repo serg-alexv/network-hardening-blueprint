@@ -10,6 +10,7 @@ required_files=(
   "CONTRIBUTING.md"
   "LICENSE"
   "docs/blueshoes-alignment.md"
+  "docs/public-guide.md"
   "config/openwrt/easy/README.md"
   "config/openwrt/easy/network.example"
   "config/openwrt/easy/wireless.example"

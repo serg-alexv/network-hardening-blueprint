@@ -20,6 +20,7 @@ Initial scaffold: `Codex <codex@openai.com>`.
 - Reproducible example configs with placeholders
 - Validation helpers for sharing safely
 - A phase-one OpenWrt baseline that keeps rollback and recovery first
+- A public starting point for home users, remote workers, small offices, and lab setups
 
 ## What this repo is not for
 
@@ -28,6 +29,16 @@ Initial scaffold: `Codex <codex@openai.com>`.
 - No stealth or evasion
 - No unauthorized access
 - No secrets or tokens in git
+
+## Who It Helps
+
+| Use case | Start here | Why |
+| --- | --- | --- |
+| Home or family network | [`config/openwrt/easy/`](config/openwrt/easy/) | Small, reboot-persistent PPPoE + Wi-Fi setup |
+| Two-router setup | [`config/openwrt/gateway/`](config/openwrt/gateway/) and [`config/openwrt/ap/`](config/openwrt/ap/) | Clean split between routing and access point duties |
+| Managed Mac workstation | [`config/macos/`](config/macos/) | Apple-side hardening with simple manual steps |
+| Open source contributor | [`docs/blueshoes-alignment.md`](docs/blueshoes-alignment.md) | Keeps changes aligned with the upstream safety model |
+| General reader | [`docs/public-guide.md`](docs/public-guide.md) | Fast overview of the public-facing use cases |
 
 ## Topology
 
@@ -80,3 +91,5 @@ cp *.example /etc/config/
 ```
 
 Do the equivalent for the AP and macOS profile notes after you review the placeholders.
+
+For a broader tour of the repo, read [`docs/public-guide.md`](docs/public-guide.md).
