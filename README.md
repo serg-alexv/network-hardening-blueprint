@@ -1,10 +1,15 @@
-# Network Hardening Blueprint
+# Blueshoes Deployment Blueprint
 
-Safe, reproducible baseline for a two-router network with a macOS workstation.
+Safe, reproducible baseline for the public `Blueshoes` networking project and a macOS workstation.
 
 ## Author
 
 Initial scaffold: `Codex <codex@openai.com>`.
+
+## Upstream
+
+- Public repo: [`serg-alexv/Blueshoes`](https://github.com/serg-alexv/Blueshoes)
+- Public domain target: [`blueshoes.space`](https://blueshoes.space)
 
 ## What this repo is for
 
@@ -13,6 +18,7 @@ Initial scaffold: `Codex <codex@openai.com>`.
 - A macOS enterprise-hardening checklist
 - Reproducible example configs with placeholders
 - Validation helpers for sharing safely
+- A phase-one OpenWrt baseline that keeps rollback and recovery first
 
 ## What this repo is not for
 
@@ -63,6 +69,7 @@ scripts/
 - Use the same author metadata when you share or commit changes unless you intentionally rename it.
 - OpenWrt configs survive reboot when they live under `/etc/config/`.
 - If you edit configs with `uci`, run `uci commit` before rebooting.
+- Blueshoes phase one is bounded: observe, snapshot, apply, validate, then roll back on failure.
 
 ## Quick start
 

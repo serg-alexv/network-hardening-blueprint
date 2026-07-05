@@ -1,4 +1,4 @@
-# Easy OpenWrt profile
+# Blueshoes easy OpenWrt profile
 
 This is the smallest usable profile:
 
@@ -13,6 +13,7 @@ This is the smallest usable profile:
 2. Copy the `.example` files into `/etc/config/`.
 3. Commit the changes if you are editing through `uci`.
 4. Reboot once and confirm the Wi-Fi and PPPoE settings survive.
+5. Keep this as the phase-one baseline before adding any more advanced routing logic.
 
 ## Files
 
@@ -20,4 +21,3 @@ This is the smallest usable profile:
 - `wireless.example`
 - `firewall.example`
 - `dhcp.example`
-
